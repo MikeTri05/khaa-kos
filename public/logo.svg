@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Khaa Works">
+  <rect width="64" height="64" rx="15" fill="#141224"/>
+  <rect x="15.36" y="15.36" width="9.36" height="9.36" rx="1.82" fill="#FFFFFF"/>
+  <rect x="15.36" y="27.32" width="9.36" height="9.36" rx="1.82" fill="#FFFFFF"/>
+  <rect x="15.36" y="39.28" width="9.36" height="9.36" rx="1.82" fill="#FFFFFF"/>
+  <rect x="39.28" y="15.36" width="9.36" height="9.36" rx="1.82" fill="#FFFFFF"/>
+  <rect x="39.28" y="39.28" width="9.36" height="9.36" rx="1.82" fill="#FFFFFF"/>
+  <rect x="27.32" y="27.32" width="9.36" height="9.36" rx="1.82" fill="#C6F432"/>
+</svg>

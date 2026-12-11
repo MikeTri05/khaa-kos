@@ -140,3 +140,45 @@ $$;
 
 revoke execute on function public.siapkan_tagihan(date) from public, anon;
 grant execute on function public.siapkan_tagihan(date) to authenticated;
+
+-- =========================================
+-- Tahap 4: daftarkan kos + buat kamar otomatis
+-- =========================================
+create or replace function public.daftarkan_kos(
+  p_nama text,
+  p_alamat text,
+  p_jumlah_kamar int,
+  p_harga int,
+  p_tgl_jatuh_tempo smallint
+) returns uuid
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  v_kos uuid;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Silakan masuk dulu.';
+  end if;
+  if exists (select 1 from public.kos where owner_id = (select auth.uid())) then
+    raise exception 'Kamu sudah punya kos terdaftar.';
+  end if;
+  if p_jumlah_kamar is null or p_jumlah_kamar < 1 or p_jumlah_kamar > 100 then
+    raise exception 'Jumlah kamar harus 1 sampai 100.';
+  end if;
+
+  insert into public.kos (nama, alamat, tgl_jatuh_tempo)
+  values (trim(p_nama), nullif(trim(p_alamat), ''), p_tgl_jatuh_tempo)
+  returning id into v_kos;
+
+  insert into public.kamar (kos_id, nomor, harga)
+  select v_kos, lpad(n::text, 2, '0'), p_harga
+  from generate_series(1, p_jumlah_kamar) as n;
+
+  return v_kos;
+end;
+$$;
+
+revoke execute on function public.daftarkan_kos(text, text, int, int, smallint) from public, anon;
+grant execute on function public.daftarkan_kos(text, text, int, int, smallint) to authenticated;
