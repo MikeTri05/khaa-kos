@@ -14,4 +14,5 @@ export function pesanGalat(pesan: string): string {
   if (p.includes("penghuni_satu_aktif_per_kamar")) return "Kamar ini sudah ada penghuninya. Pilih kamar lain.";
   if (p.includes("no_wa_check")) return "Nomor WhatsApp tidak valid.";
   if (p.includes("kamar_kos_id_nomor_key")) return "Nomor kamar ini sudah dipakai. Pakai nomor lain.";
+  if (p.includes("foreign key") || p.includes("penghuni_kamar_id")) return "Kamar ini punya riwayat penghuni, jadi tidak bisa dihapus.";
 }

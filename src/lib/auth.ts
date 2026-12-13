@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type Pengguna = { id: string; email: string; nama: string };
+export type Pengguna = { id: string; email: string; nama: string; noWa: string };
 
 // Ambil pemilik kos yang sedang login. Belum login → ke halaman masuk.
 export async function getPengguna(): Promise<Pengguna> {
@@ -12,6 +12,11 @@ export async function getPengguna(): Promise<Pengguna> {
 
   if (!user) redirect("/masuk");
 
-  const nama = typeof user.user_metadata?.nama === "string" ? user.user_metadata.nama : "";
-  return { id: user.id, email: user.email ?? "", nama };
+  const meta = user.user_metadata ?? {};
+  return {
+    id: user.id,
+    email: user.email ?? "",
+    nama: typeof meta.nama === "string" ? meta.nama : "",
+    noWa: typeof meta.no_wa === "string" ? meta.no_wa : "",
+  };
 }

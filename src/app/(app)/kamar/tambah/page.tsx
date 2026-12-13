@@ -12,7 +12,7 @@ type Props = { searchParams: Promise<{ kamar?: string | string[] }> };
 
 export default function TambahPenghuniPage({ searchParams }: Props) {
   return (
-    <main className="mx-auto min-h-dvh max-w-md px-5 py-6">
+    <main className="mx-auto min-h-dvh max-w-md lg:max-w-xl lg:pt-10 px-5 py-6">
       <Suspense fallback={<p className="text-sm text-redup">Memuat...</p>}>
         <IsiTambah searchParams={searchParams} />
       </Suspense>

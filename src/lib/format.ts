@@ -40,3 +40,16 @@ export function inisial(nama: string) {
     .slice(0, 2)
     .toUpperCase();
 }
+
+// "2026-08-03" → "3 Agustus 2026"
+export function tanggalPanjang(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${BULAN[m - 1]} ${y}`;
+}
+
+// Geser periode "2026-12-01" sebanyak n bulan → "2026-11-01" (n = -1)
+export function geserBulan(periode: string, n: number) {
+  const [y, m] = periode.split("-").map(Number);
+  const total = y * 12 + (m - 1) + n;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}-01`;
+}

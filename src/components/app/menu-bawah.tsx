@@ -24,7 +24,7 @@ export default function MenuBawah() {
   const path = usePathname();
 
   return (
-    <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 border-t border-garis/60 bg-white pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 border-t border-garis/60 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="mx-auto grid h-[68px] max-w-md grid-cols-4">
         {MENU.map((m) => {
           const aktif = path === m.href || (m.href !== "/penghuni" && path.startsWith(`${m.href}/`)) || (m.href === "/penghuni" && path === "/penghuni");

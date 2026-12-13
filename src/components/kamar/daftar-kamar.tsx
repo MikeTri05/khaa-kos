@@ -53,7 +53,7 @@ export default function DaftarKamar({ kamar }: { kamar: KamarLengkap[] }) {
       {tampil.length === 0 ? (
         <p className="rounded-2xl bg-white px-4 py-6 text-center text-sm text-redup">Tidak ada kamar di kategori ini.</p>
       ) : (
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 lg:gap-3">
           {tampil.map((k) => {
             const isi = (
               <>
@@ -74,9 +74,9 @@ export default function DaftarKamar({ kamar }: { kamar: KamarLengkap[] }) {
                 {isi}
               </Link>
             ) : (
-              <div key={k.id} className="flex min-h-[92px] flex-col gap-0.5 rounded-2xl border border-garis/60 bg-white p-3">
+              <Link key={k.id} href={`/penghuni/${k.penghuniId}`} className="flex min-h-[92px] flex-col gap-0.5 rounded-2xl border border-garis/60 bg-white p-3">
                 {isi}
-              </div>
+              </Link>
             );
           })}
         </div>

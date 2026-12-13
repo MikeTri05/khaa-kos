@@ -7,6 +7,7 @@ export type KamarLengkap = {
   id: string;
   nomor: string;
   harga: number;
+  penghuniId: string | null;
   penghuni: string | null;
   status: StatusKamar;
 };
@@ -32,14 +33,14 @@ export async function getKamarLengkap(kosId: string): Promise<KamarLengkap[]> {
   const penghuniPerKamar = new Map(((penghuni.data ?? []) as Penghuni[]).map((p) => [p.kamar_id, p]));
   const tagihanPerPenghuni = new Map(((tagihan.data ?? []) as Tagihan[]).map((t) => [t.penghuni_id, t]));
 
-  return ((kamar.data ?? []) as Kamar[]).map((k) => {
+  return ((kamar.data ?? []) as Kamar[]).map((k): KamarLengkap => {
     const p = penghuniPerKamar.get(k.id);
-    if (!p) return { ...k, penghuni: null, status: "kosong" };
+    if (!p) return { ...k, penghuniId: null, penghuni: null, status: "kosong" };
 
     const t = tagihanPerPenghuni.get(p.id);
     let status: StatusKamar = "terisi";
     if (t) status = t.dibayar_pada ? "lunas" : t.jatuh_tempo < hariIni ? "telat" : "belum";
 
-    return { ...k, penghuni: p.nama, status };
+    return { ...k, penghuniId: p.id, penghuni: p.nama, status };
   });
 }

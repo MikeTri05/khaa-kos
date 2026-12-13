@@ -1,14 +1,14 @@
 import Logo from "@/components/merek/logo";
-import TombolKeluar from "@/components/auth/tombol-keluar";
+import TombolPengaturan from "@/components/app/tombol-pengaturan";
 import type { KosSaya } from "@/lib/data/kos";
 import Link from "next/link";
 
 export default function BerandaKosong({ kos }: { kos: KosSaya }) {
   return (
-    <div className="grid gap-5">
-      <div className="flex items-center justify-between">
+    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="flex items-center justify-between lg:col-span-2">
         <Logo />
-        <TombolKeluar />
+        <TombolPengaturan />
       </div>
 
       <div className="grid gap-3.5 rounded-[20px] bg-tinta p-5 text-white">
@@ -45,7 +45,7 @@ export default function BerandaKosong({ kos }: { kos: KosSaya }) {
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-2.5 rounded-[20px] border-[1.5px] border-dashed border-garis bg-white px-5 py-6 text-center">
+      <div className="flex flex-col items-center gap-2.5 rounded-[20px] border-[1.5px] border-dashed lg:col-span-2 border-garis bg-white px-5 py-6 text-center">
         <p className="font-judul text-lg font-bold">Belum ada penghuni</p>
         <p className="text-sm text-redup">Tambahkan penghuni supaya tagihan bulanan dibuat otomatis.</p>
         <Link href="/penghuni/tambah" className="mt-1 flex h-12 items-center gap-2 rounded-2xl bg-ungu px-5 text-sm font-semibold text-white hover:bg-ungu-tua">

@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { pesanGalat } from "@/lib/pesan-galat";
 import { rupiah } from "@/lib/format";
 import type { KamarKosong } from "@/lib/data/penghuni";
+import TombolKembali from "@/components/app/tombol-kembali";
 
 const kolom =
   "h-12 w-full rounded-xl border border-garis bg-white px-4 text-[15px] outline-none focus:border-ungu focus:ring-2 focus:ring-ungu/20";
@@ -78,9 +79,7 @@ export default function FormPenghuni({ kamar, tanggalDefault, tempoDefault, pert
   return (
     <div className="grid gap-5">
       <div className="flex items-center gap-3">
-        <Link href="/beranda" aria-label="Kembali" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-garis bg-white">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-        </Link>
+        <TombolKembali cadangan="/beranda" />
         {pertama ? (
           <div className="flex-1">
             <p className="mb-1.5 text-xs text-redup">Langkah 2 dari 2</p>
