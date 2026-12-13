@@ -1,6 +1,7 @@
 import Logo from "@/components/merek/logo";
 import TombolKeluar from "@/components/auth/tombol-keluar";
 import type { KosSaya } from "@/lib/data/kos";
+import Link from "next/link";
 
 export default function BerandaKosong({ kos }: { kos: KosSaya }) {
   return (
@@ -47,7 +48,9 @@ export default function BerandaKosong({ kos }: { kos: KosSaya }) {
       <div className="flex flex-col items-center gap-2.5 rounded-[20px] border-[1.5px] border-dashed border-garis bg-white px-5 py-6 text-center">
         <p className="font-judul text-lg font-bold">Belum ada penghuni</p>
         <p className="text-sm text-redup">Tambahkan penghuni supaya tagihan bulanan dibuat otomatis.</p>
-        <span className="mt-1 rounded-xl bg-latar px-4 py-2 text-xs text-redup">Form tambah penghuni hadir di tahap berikutnya</span>
+        <Link href="/penghuni/tambah" className="mt-1 flex h-12 items-center gap-2 rounded-2xl bg-ungu px-5 text-sm font-semibold text-white hover:bg-ungu-tua">
+          + Tambah penghuni
+        </Link>
       </div>
     </div>
   );

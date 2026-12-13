@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import Logo from "@/components/merek/logo";
-import TombolKeluar from "@/components/auth/tombol-keluar";
 import Sambutan from "@/components/beranda/sambutan";
 import BerandaKosong from "@/components/beranda/beranda-kosong";
+import BerandaUtama from "@/components/beranda/beranda-utama";
 import { getPengguna } from "@/lib/auth";
 import { getKosSaya } from "@/lib/data/kos";
+import { getTagihanBulanIni } from "@/lib/data/tagihan";
 
 export default function BerandaPage() {
   return (
@@ -22,19 +22,6 @@ async function IsiBeranda() {
   if (!kos) return <Sambutan nama={pengguna.nama} />;
   if (kos.jumlahPenghuni === 0) return <BerandaKosong kos={kos} />;
 
-  // Sementara: beranda lengkap (tagihan, belum bayar) dibuat di Tahap 5
-  return (
-    <div className="grid gap-5">
-      <div className="flex items-center justify-between">
-        <Logo />
-        <TombolKeluar />
-      </div>
-      <div className="rounded-2xl bg-tinta p-6 text-white">
-        <p className="font-judul text-2xl font-bold">{kos.nama}</p>
-        <p className="mt-2 text-sm text-lembut">
-          {kos.jumlahPenghuni} penghuni · {kos.jumlahKamar - kos.jumlahPenghuni} kamar kosong
-        </p>
-      </div>
-    </div>
-  );
+  const { hariIni, periode, baris } = await getTagihanBulanIni();
+  return <BerandaUtama namaPemilik={pengguna.nama} kos={kos} hariIni={hariIni} periode={periode} baris={baris} />;
 }

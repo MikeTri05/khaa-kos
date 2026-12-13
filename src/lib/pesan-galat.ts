@@ -11,4 +11,6 @@ export function pesanGalat(pesan: string): string {
   return `Terjadi kesalahan: ${pesan}`;
   if (p.includes("sudah punya kos")) return "Kamu sudah punya kos terdaftar.";
   if (p.includes("jumlah kamar")) return "Jumlah kamar harus 1 sampai 100.";
+  if (p.includes("penghuni_satu_aktif_per_kamar")) return "Kamar ini sudah ada penghuninya. Pilih kamar lain.";
+  if (p.includes("no_wa_check")) return "Nomor WhatsApp tidak valid.";
 }
