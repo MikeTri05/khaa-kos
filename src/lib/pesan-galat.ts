@@ -13,4 +13,5 @@ export function pesanGalat(pesan: string): string {
   if (p.includes("jumlah kamar")) return "Jumlah kamar harus 1 sampai 100.";
   if (p.includes("penghuni_satu_aktif_per_kamar")) return "Kamar ini sudah ada penghuninya. Pilih kamar lain.";
   if (p.includes("no_wa_check")) return "Nomor WhatsApp tidak valid.";
+  if (p.includes("kamar_kos_id_nomor_key")) return "Nomor kamar ini sudah dipakai. Pakai nomor lain.";
 }

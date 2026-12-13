@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import MenuBawah from "@/components/app/menu-bawah";
 import Sambutan from "@/components/beranda/sambutan";
 import BerandaKosong from "@/components/beranda/beranda-kosong";
 import BerandaUtama from "@/components/beranda/beranda-utama";
@@ -19,9 +20,23 @@ export default function BerandaPage() {
 async function IsiBeranda() {
   const [pengguna, kos] = await Promise.all([getPengguna(), getKosSaya()]);
 
+  // Belum punya kos: tanpa menu bawah
   if (!kos) return <Sambutan nama={pengguna.nama} />;
-  if (kos.jumlahPenghuni === 0) return <BerandaKosong kos={kos} />;
+
+  if (kos.jumlahPenghuni === 0) {
+    return (
+      <div className="pb-24">
+        <BerandaKosong kos={kos} />
+        <MenuBawah />
+      </div>
+    );
+  }
 
   const { hariIni, periode, baris } = await getTagihanBulanIni();
-  return <BerandaUtama namaPemilik={pengguna.nama} kos={kos} hariIni={hariIni} periode={periode} baris={baris} />;
+  return (
+    <div className="pb-24">
+      <BerandaUtama namaPemilik={pengguna.nama} kos={kos} hariIni={hariIni} periode={periode} baris={baris} />
+      <MenuBawah />
+    </div>
+  );
 }

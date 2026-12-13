@@ -27,12 +27,14 @@ function rapikanWa(no: string) {
   return angka.startsWith("0") ? `62${angka.slice(1)}` : angka;
 }
 
-type Props = { kamar: KamarKosong[]; tanggalDefault: string; tempoDefault: number; pertama: boolean };
+type Props = { kamar: KamarKosong[]; tanggalDefault: string; tempoDefault: number; pertama: boolean; kamarAwal?: string };
 
-export default function FormPenghuni({ kamar, tanggalDefault, tempoDefault, pertama }: Props) {
+export default function FormPenghuni({ kamar, tanggalDefault, tempoDefault, pertama, kamarAwal }: Props) {
   const [nama, setNama] = useState("");
   const [noWa, setNoWa] = useState("");
-  const [kamarId, setKamarId] = useState(kamar[0]?.id ?? "");
+  const [kamarId, setKamarId] = useState(
+    kamar.some((k) => k.id === kamarAwal) ? (kamarAwal as string) : (kamar[0]?.id ?? ""),
+  );
   const [tanggalMasuk, setTanggalMasuk] = useState(tanggalDefault);
   const [tempo, setTempo] = useState(tempoDefault);
   const [status, setStatus] = useState<"idle" | "loading" | "sukses">("idle");
