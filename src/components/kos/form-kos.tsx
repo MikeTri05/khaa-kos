@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
 import { pesanGalat } from "@/lib/pesan-galat";
+import { linkAdmin } from "@/lib/wa";
 
 const kolom =
   "h-12 w-full rounded-xl border border-garis bg-white px-4 text-[15px] outline-none focus:border-ungu focus:ring-2 focus:ring-ungu/20";
@@ -122,11 +123,24 @@ export default function FormKos() {
           </label>
         </div>
 
-        <p className={`rounded-xl px-4 py-3 text-sm leading-relaxed ${gratis ? "bg-green-50 text-green-800" : "bg-ungu/10 text-ungu-tua"}`}>
-          {gratis
-            ? `Kos dengan ${jumlah} kamar masuk paket gratis.`
-            : `Kamar 01 sampai ${String(jumlah).padStart(2, "0")} akan dibuat. Paket gratis untuk sampai 5 kamar; di atas itu memakai paket berbayar.`}
-        </p>
+        {gratis ? (
+          <p className="rounded-xl bg-green-50 px-4 py-3 text-sm leading-relaxed text-green-800">
+            Kos dengan {jumlah} kamar masuk paket gratis.
+          </p>
+        ) : (
+          <p className="rounded-xl bg-ungu/10 px-4 py-3 text-sm leading-relaxed text-ungu-tua">
+            Paket gratis maksimal 5 kamar. Mulai dengan 5 kamar dulu, atau{" "}
+            <a
+              href={linkAdmin(`Halo Khaa Works, saya mau daftarkan kos dengan ${jumlah} kamar di Khaa Kos.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline"
+            >
+              hubungi kami lewat WhatsApp
+            </a>{" "}
+            untuk lebih dari 5 kamar.
+          </p>
+        )}
 
         {galat && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{galat}</p>}
 

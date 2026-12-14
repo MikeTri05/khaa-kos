@@ -182,3 +182,62 @@ $$;
 
 revoke execute on function public.daftarkan_kos(text, text, int, int, smallint) from public, anon;
 grant execute on function public.daftarkan_kos(text, text, int, int, smallint) to authenticated;
+
+-- =========================================
+-- A3: batas kamar per paket (gratis = 5)
+-- =========================================
+create table public.langganan (
+  owner_id uuid primary key references auth.users (id) on delete cascade,
+  batas_kamar integer not null default 5 check (batas_kamar between 1 and 1000),
+  diperbarui_pada timestamptz not null default now()
+);
+comment on table public.langganan is
+  'Diubah admin lewat SQL Editor. Pemilik tanpa baris di sini = paket gratis 5 kamar.';
+
+revoke all on table public.langganan from anon, authenticated;
+grant select on table public.langganan to authenticated;
+
+alter table public.langganan enable row level security;
+
+create policy "pemilik lihat langganan" on public.langganan
+  for select to authenticated
+  using (owner_id = (select auth.uid()));
+
+-- Tolak kamar baru kalau jumlahnya sudah mencapai batas paket
+create or replace function public.cek_batas_kamar()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  v_batas integer;
+  v_jumlah integer;
+begin
+  -- Cegah dua penambahan bersamaan menembus batas
+  perform pg_advisory_xact_lock(hashtextextended(new.owner_id::text, 0));
+
+  select coalesce(
+    (select l.batas_kamar from public.langganan l where l.owner_id = new.owner_id),
+    5
+  ) into v_batas;
+
+  select count(*) into v_jumlah from public.kamar k where k.owner_id = new.owner_id;
+
+  if v_jumlah >= v_batas then
+    raise exception 'Paket kamu maksimal % kamar. Hubungi kami untuk menambah kamar.', v_batas;
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger kamar_cek_batas
+  before insert on public.kamar
+  for each row execute function public.cek_batas_kamar();
+
+-- Ini SQL yang sama yang nanti kamu pakai untuk meng-upgrade pemilik kos yang sudah membayar. Cukup ganti email dan angkanya.
+insert into public.langganan (owner_id, batas_kamar)
+select id, 6 from auth.users where email = 'uzumakimichael17@gmail.com'
+on conflict (owner_id) do update
+  set batas_kamar = excluded.batas_kamar, diperbarui_pada = now();

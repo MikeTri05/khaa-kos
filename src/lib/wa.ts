@@ -14,3 +14,9 @@ export function linkPengingat(d: DataPesan) {
   const pesan = `Halo Kak ${d.nama}, ini pengingat dari ${d.kos}. Tagihan kamar ${d.kamar} bulan ${namaBulan(d.periode)} sebesar ${rupiah(d.jumlah)}, jatuh tempo ${tanggalPendek(d.jatuhTempo)}. Mohon dibayar ya, terima kasih.`;
   return `https://wa.me/${d.noWa}?text=${encodeURIComponent(pesan)}`;
 }
+
+
+// Link chat ke admin Khaa Works dengan pesan yang sudah terisi
+export function linkAdmin(pesan: string) {
+  return `https://wa.me/${process.env.NEXT_PUBLIC_WA_ADMIN ?? ""}?text=${encodeURIComponent(pesan)}`;
+}
