@@ -105,7 +105,17 @@ export default function FormDaftar() {
       </label>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-redup">
         <input type="checkbox" checked={isi.setuju} onChange={ubah("setuju")} className="mt-0.5 h-5 w-5 accent-ungu" />
-        Saya setuju dengan Syarat &amp; Ketentuan Khaa Kos
+        <span>
+          Saya setuju dengan{" "}
+          <Link href="/syarat" target="_blank" className="font-semibold text-ungu-tua underline">
+            Syarat &amp; Ketentuan
+          </Link>{" "}
+          dan{" "}
+          <Link href="/privasi" target="_blank" className="font-semibold text-ungu-tua underline">
+            Kebijakan Privasi
+          </Link>{" "}
+          Khaa Kos
+        </span>
       </label>
 
       {galat && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{galat}</p>}

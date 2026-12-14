@@ -175,7 +175,11 @@ export default function HalamanDepan() {
       {/* Penutup */}
       <footer className="border-t border-garis bg-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-redup sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <p>© 2026 Khaa Works</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <p>© 2026 Khaa Works</p>
+            <Link href="/syarat" className="hover:text-ungu">Syarat &amp; Ketentuan</Link>
+            <Link href="/privasi" className="hover:text-ungu">Kebijakan Privasi</Link>
+          </div>
           <a href="https://khaaworks.com" className="font-semibold text-tinta hover:text-ungu">
             khaaworks.com
           </a>
