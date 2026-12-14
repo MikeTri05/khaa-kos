@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Logo from "@/components/merek/logo";
 import TombolKeluar from "@/components/auth/tombol-keluar";
 
@@ -34,7 +34,19 @@ const MENU: { href: string; label: string; ikon: ReactNode }[] = [
 
 // Hanya tampil di layar lebar (laptop/PC). Di HP diganti menu bawah.
 export default function SidebarWeb() {
-  const path = usePathname();
+  return (
+    <Suspense fallback={<TampilanSidebar path="" />}>
+      <SidebarAktif />
+    </Suspense>
+  );
+}
+
+// Membaca alamat halaman di dalam Suspense, supaya tidak menahan build
+function SidebarAktif() {
+  return <TampilanSidebar path={usePathname()} />;
+}
+
+function TampilanSidebar({ path }: { path: string }) {
 
   return (
     <aside className="hidden w-60 shrink-0 flex-col gap-8 bg-tinta px-4 py-6 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh">

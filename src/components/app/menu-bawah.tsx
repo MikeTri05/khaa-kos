@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 const MENU: { href: string; label: string; ikon: ReactNode }[] = [
   { href: "/beranda", label: "Beranda", ikon: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" /> },
@@ -21,7 +21,19 @@ const MENU: { href: string; label: string; ikon: ReactNode }[] = [
 ];
 
 export default function MenuBawah() {
-  const path = usePathname();
+  return (
+    <Suspense fallback={<TampilanMenu path="" />}>
+      <MenuAktif />
+    </Suspense>
+  );
+}
+
+// Membaca alamat halaman di dalam Suspense, supaya tidak menahan build
+function MenuAktif() {
+  return <TampilanMenu path={usePathname()} />;
+}
+
+function TampilanMenu({ path }: { path: string }) {
 
   return (
     <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 border-t border-garis/60 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
