@@ -42,7 +42,7 @@ export async function proxy(request: NextRequest) {
     return r;
   };
 
-  if (!user && (keApp || path === "/")) return alihkan("/masuk");
+  if (!user && (keApp))return alihkan("/masuk");
   if (user && (keTamu || path === "/")) return alihkan("/beranda");
 
   return response;

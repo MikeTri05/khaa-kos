@@ -28,7 +28,7 @@ export default function MenuBawah() {
   );
 }
 
-// Membaca alamat halaman di dalam Suspense, supaya tidak menahan build
+
 function MenuAktif() {
   return <TampilanMenu path={usePathname()} />;
 }
