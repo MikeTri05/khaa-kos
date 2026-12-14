@@ -13,6 +13,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Khaa Kos · Kelola kos dari HP",
   description: "Catat kamar, penghuni, dan tagihan bulanan kos dalam satu layar. Oleh Khaa Works.",
+  applicationName: "Khaa Kos",
+  appleWebApp: { capable: true, title: "Khaa Kos", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
