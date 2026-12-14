@@ -45,6 +45,9 @@ export default function FormMasuk() {
         Password
         <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Minimal 8 karakter" className={kolom} />
       </label>
+      <Link href="/lupa-password" className="-mt-2 justify-self-end text-sm font-semibold text-ungu-tua">
+        Lupa password?
+      </Link>
 
       {galat && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{galat}</p>}
 

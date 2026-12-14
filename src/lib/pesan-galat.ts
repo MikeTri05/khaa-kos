@@ -14,7 +14,7 @@ export function pesanGalat(pesan: string): string {
   if (p.includes("no_wa_check")) return "Nomor WhatsApp tidak valid.";
   if (p.includes("kamar_kos_id_nomor_key")) return "Nomor kamar ini sudah dipakai. Pakai nomor lain.";
   if (p.includes("foreign key") || p.includes("penghuni_kamar_id")) return "Kamar ini punya riwayat penghuni, jadi tidak bisa dihapus.";
-
+  if (p.includes("different from the old")) return "Password baru harus berbeda dari password lama.";
   if (p.includes("password")) return "Password minimal 8 karakter.";
   if (p.includes("fetch") || p.includes("network")) return "Koneksi bermasalah. Periksa internet kamu.";
 

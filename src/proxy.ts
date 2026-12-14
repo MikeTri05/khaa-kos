@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const HALAMAN_APP = ["/beranda", "/mulai", "/kamar", "/penghuni", "/tagihan", "/pengaturan"];
-const HALAMAN_TAMU = ["/masuk", "/daftar"];
+const HALAMAN_APP = ["/beranda", "/mulai", "/kamar", "/penghuni", "/tagihan", "/pengaturan", "/atur-password"];
+const HALAMAN_TAMU = ["/masuk", "/daftar", "/lupa-password"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
