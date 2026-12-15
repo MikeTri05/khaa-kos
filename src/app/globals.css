@@ -11,11 +11,25 @@
   --color-garis: #dcd9e8;
   --color-redup: #5e5a74;
   --color-lembut: #c9c6da;
+  --color-bata: #ff7a5c;
 }
 
 body {
   background: var(--color-latar);
   color: var(--color-tinta);
+}
+
+/* Halaman depan: jendela kos menyala satu per satu saat halaman dibuka */
+@keyframes nyala {
+  from {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.15);
+    color: rgb(255 255 255 / 0.35);
+  }
+}
+
+.jendela-nyala {
+  animation: nyala 600ms ease-out backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
