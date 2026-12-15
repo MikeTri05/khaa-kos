@@ -32,6 +32,18 @@ body {
   animation: nyala 600ms ease-out backwards;
 }
 
+/* Notifikasi setelah menyimpan */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.notifikasi-muncul {
+  animation: muncul 250ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

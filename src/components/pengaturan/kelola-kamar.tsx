@@ -1,5 +1,6 @@
 "use client";
 
+import { tampilkanPesan } from "@/lib/notifikasi";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -28,6 +29,7 @@ function BarisKamar({ k }: { k: KamarAtur }) {
     setLoading(false);
     if (error) return setGalat(pesanGalat(error.message));
     setMode("lihat");
+    tampilkanPesan(`Kamar ${nomor.trim()} disimpan`);
     router.refresh();
   }
 
@@ -37,6 +39,7 @@ function BarisKamar({ k }: { k: KamarAtur }) {
     const { error } = await createClient().from("kamar").delete().eq("id", k.id);
     setLoading(false);
     if (error) return setGalat(pesanGalat(error.message));
+    tampilkanPesan(`Kamar ${k.nomor} dihapus`);
     router.refresh();
   }
 

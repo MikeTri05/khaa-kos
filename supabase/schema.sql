@@ -238,6 +238,95 @@ create trigger kamar_cek_batas
 
 -- Ini SQL yang sama yang nanti kamu pakai untuk meng-upgrade pemilik kos yang sudah membayar. Cukup ganti email dan angkanya.
 insert into public.langganan (owner_id, batas_kamar)
-select id, 6 from auth.users where email = 'uzumakimichael17@gmail.com'
+select id, 6 from auth.users where email = 'EMAIL_USER@gmail.com'
 on conflict (owner_id) do update
   set batas_kamar = excluded.batas_kamar, diperbarui_pada = now();
+
+-- =========================================
+-- Khaa Kos · data contoh untuk akun demo
+-- Jalankan di SQL Editor. Aman diulang: data lama akun demo dihapus dulu.
+-- Ganti email di baris v_email dengan email akun demo.
+-- =========================================
+do $$
+declare
+  v_email text := 'EMAIL_DEMO@gmail.com';
+  v_wa text := '6285174311704'; -- semua penghuni contoh memakai nomor admin, supaya tombol Ingatkan aman dicoba
+  v_owner uuid;
+  v_kos uuid;
+  v_kamar uuid;
+  v_penghuni uuid;
+  v_hari_ini date := (now() at time zone 'Asia/Jakarta')::date;
+  v_bulan_ini date := date_trunc('month', now() at time zone 'Asia/Jakarta')::date;
+  v_periode date;
+  v_tempo date;
+  r record;
+  b int;
+begin
+  select id into v_owner from auth.users where email = v_email;
+  if v_owner is null then
+    raise exception 'Akun % belum terdaftar. Daftar dulu lewat aplikasi.', v_email;
+  end if;
+
+  -- Hapus data lama, HANYA milik akun demo ini
+  delete from public.tagihan where owner_id = v_owner;
+  delete from public.penghuni where owner_id = v_owner;
+  delete from public.kamar where owner_id = v_owner;
+  delete from public.kos where owner_id = v_owner;
+
+  -- Akun demo boleh 12 kamar
+  insert into public.langganan (owner_id, batas_kamar)
+  values (v_owner, 12)
+  on conflict (owner_id) do update set batas_kamar = 12, diperbarui_pada = now();
+
+  insert into public.kos (owner_id, nama, alamat, tgl_jatuh_tempo)
+  values (v_owner, 'Kos Melati', 'Jl. Melati No. 12, Medan', 10)
+  returning id into v_kos;
+
+  for r in
+    select * from (values
+      ('01', 850000, 'Rina',  10, 14, 'lunas'),
+      ('02', 850000, 'Budi',  10,  9, 'lunas'),
+      ('03', 850000, 'Sari',   1,  7, 'belum'),
+      ('04', 850000, 'Dimas', 10, 12, 'lunas'),
+      ('05', 750000, null,  null, null, null),
+      ('06', 750000, 'Yanti', 28,  5, 'belum'),
+      ('07', 750000, 'Andi',  10, 20, 'lunas'),
+      ('08', 750000, 'Fitri', 10,  4, 'lunas'),
+      ('09', 650000, 'Tigor', 25,  6, 'belum'),
+      ('10', 650000, 'Maria', 10, 16, 'lunas'),
+      ('11', 650000, 'Kevin', 10,  8, 'lunas'),
+      ('12', 650000, 'Lia',   28,  3, 'belum')
+    ) as t(nomor, harga, nama, tempo, lama_bulan, bulan_ini)
+  loop
+    insert into public.kamar (owner_id, kos_id, nomor, harga)
+    values (v_owner, v_kos, r.nomor, r.harga)
+    returning id into v_kamar;
+
+    continue when r.nama is null; -- kamar 05 dibiarkan kosong
+
+    insert into public.penghuni (owner_id, kamar_id, nama, no_wa, tanggal_masuk, tgl_jatuh_tempo)
+    values (v_owner, v_kamar, r.nama, v_wa, (v_bulan_ini - make_interval(months => r.lama_bulan))::date + 2, r.tempo)
+    returning id into v_penghuni;
+
+    -- Tagihan 3 bulan terakhir: dua bulan lalu lunas semua, bulan ini sesuai kolom bulan_ini
+    for b in 0..2 loop
+      v_periode := (v_bulan_ini - make_interval(months => b))::date;
+      v_tempo := make_date(
+        extract(year from v_periode)::int,
+        extract(month from v_periode)::int,
+        least(r.tempo, extract(day from (v_periode + interval '1 month - 1 day'))::int)
+      );
+
+      if b > 0 or r.bulan_ini = 'lunas' then
+        insert into public.tagihan (owner_id, penghuni_id, periode, jumlah, jatuh_tempo, dibayar_pada, metode)
+        values (v_owner, v_penghuni, v_periode, r.harga, v_tempo,
+                greatest(v_periode, least(v_tempo - 2, v_hari_ini)),
+                case when r.nomor::int % 2 = 0 then 'transfer' else 'tunai' end);
+      else
+        insert into public.tagihan (owner_id, penghuni_id, periode, jumlah, jatuh_tempo)
+        values (v_owner, v_penghuni, v_periode, r.harga, v_tempo);
+      end if;
+    end loop;
+  end loop;
+end;
+$$;

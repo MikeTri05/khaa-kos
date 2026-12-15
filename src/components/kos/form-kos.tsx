@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -66,6 +67,7 @@ export default function FormKos() {
     }
 
     setStatus("sukses");
+    titipPesan("Kos kamu sudah terdaftar");
     window.location.assign("/beranda");
   }
 

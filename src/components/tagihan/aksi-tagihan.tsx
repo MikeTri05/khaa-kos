@@ -1,5 +1,6 @@
 "use client";
 
+import { tampilkanPesan } from "@/lib/notifikasi";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -21,6 +22,7 @@ export default function AksiTagihan({ id, waLink }: { id: string; waLink: string
       setStatus("gagal");
       return;
     }
+    tampilkanPesan(`Tagihan ditandai lunas (${metode})`);
     router.refresh();
   }
 

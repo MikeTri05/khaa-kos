@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -73,6 +74,7 @@ export default function FormPenghuni({ kamar, tanggalDefault, tempoDefault, pert
 
     setStatus("sukses");
     // Beranda otomatis membuat tagihan bulan ini untuk penghuni baru
+    titipPesan("Penghuni ditambahkan");
     window.location.assign("/beranda");
   }
 

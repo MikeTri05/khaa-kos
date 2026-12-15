@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -55,6 +56,7 @@ export default function FormUbahPenghuni({ id, nama: namaAwal, noWa: waAwal, tem
     }
 
     setStatus("sukses");
+    titipPesan("Data penghuni disimpan");
     window.location.assign(`/penghuni/${id}`);
   }
 

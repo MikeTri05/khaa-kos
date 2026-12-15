@@ -1,5 +1,6 @@
 "use client";
 
+import { tampilkanPesan } from "@/lib/notifikasi";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -17,6 +18,7 @@ export default function BatalLunas({ id }: { id: string }) {
       setStatus("gagal");
       return;
     }
+    tampilkanPesan("Tanda lunas dibatalkan");
     router.refresh();
   }
 

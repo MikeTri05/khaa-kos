@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { pesanGalat } from "@/lib/pesan-galat";
@@ -30,6 +31,7 @@ export default function TandaiKeluar({ id, nama, hariIni, tanggalMasuk }: Props)
       setStatus("idle");
       return;
     }
+    titipPesan("Penghuni ditandai keluar");
     window.location.assign("/penghuni");
   }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { tampilkanPesan } from "@/lib/notifikasi";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
@@ -50,6 +51,7 @@ export default function FormDataKos({ id, nama: namaAwal, alamat: alamatAwal, te
       setStatus("idle");
       return;
     }
+    tampilkanPesan("Data kos disimpan");
     setStatus("sukses");
   }
 

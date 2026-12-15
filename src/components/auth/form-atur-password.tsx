@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
@@ -41,6 +42,7 @@ export default function FormAturPassword() {
     }
 
     setStatus("sukses");
+    titipPesan("Password baru disimpan");
     window.location.assign("/beranda");
   }
 

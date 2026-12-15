@@ -1,5 +1,6 @@
 "use client";
 
+import { titipPesan } from "@/lib/notifikasi";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -46,6 +47,7 @@ export default function FormKamar({ kosId, nomorSaran, hargaSaran }: Props) {
     }
 
     setStatus("sukses");
+    titipPesan(`Kamar ${cek.data.nomor} disimpan`);
     window.location.assign("/kamar");
   }
 

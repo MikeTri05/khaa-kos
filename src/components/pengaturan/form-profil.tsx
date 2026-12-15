@@ -1,5 +1,6 @@
 "use client";
 
+import { tampilkanPesan } from "@/lib/notifikasi";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
@@ -49,6 +50,7 @@ export default function FormProfil({ email, nama: namaAwal, noWa: waAwal }: Prop
       setStatus("idle");
       return;
     }
+    tampilkanPesan("Profil disimpan");
     setStatus("sukses");
   }
 
