@@ -1,3 +1,4 @@
+import Memuat from "@/components/app/memuat";
 import { Suspense } from "react";
 import MenuBawah from "@/components/app/menu-bawah";
 import Sambutan from "@/components/beranda/sambutan";
@@ -10,7 +11,7 @@ import { getTagihanBulanIni } from "@/lib/data/tagihan";
 export default function BerandaPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-md lg:max-w-5xl lg:px-10 lg:pt-10 px-5 py-6">
-      <Suspense fallback={<p className="text-sm text-redup">Memuat...</p>}>
+      <Suspense fallback={<Memuat />}>
         <IsiBeranda />
       </Suspense>
     </main>

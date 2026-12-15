@@ -1,3 +1,4 @@
+import Memuat from "@/components/app/memuat";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Tambah kamar · Khaa Kos" };
 export default function TambahKamarPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-md px-5 py-6 lg:max-w-xl lg:pt-10">
-      <Suspense fallback={<p className="text-sm text-redup">Memuat...</p>}>
+      <Suspense fallback={<Memuat jenis="form" />}>
         <IsiTambahKamar />
       </Suspense>
     </main>

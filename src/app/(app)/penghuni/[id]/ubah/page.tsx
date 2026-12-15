@@ -1,3 +1,4 @@
+import Memuat from "@/components/app/memuat";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ type Props = { params: Promise<{ id: string }> };
 export default function UbahPenghuniPage({ params }: Props) {
   return (
     <main className="mx-auto min-h-dvh max-w-md lg:max-w-xl lg:pt-10 px-5 py-6">
-      <Suspense fallback={<p className="text-sm text-redup">Memuat...</p>}>
+      <Suspense fallback={<Memuat jenis="form" />}>
         <IsiUbah params={params} />
       </Suspense>
     </main>

@@ -47,9 +47,11 @@ function TampilanMenu({ path }: { path: string }) {
               aria-current={aktif ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-1 text-[11px] ${aktif ? "font-semibold text-ungu" : "text-redup"}`}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {m.ikon}
-              </svg>
+              <span className={`grid h-7 w-14 place-items-center rounded-full transition-colors ${aktif ? "bg-ungu/10" : ""}`}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {m.ikon}
+                </svg>
+              </span>
               {m.label}
             </Link>
           );
