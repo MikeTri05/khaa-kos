@@ -9,7 +9,6 @@ export default function TombolKeluar() {
   async function keluar() {
     setLoading(true);
     await createClient().auth.signOut();
-    // Muat ulang penuh supaya halaman yang tersimpan saat masih login ikut terbuang
     window.location.assign("/masuk");
   }
 
