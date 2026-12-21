@@ -9,7 +9,6 @@ export type KosSaya = {
   jumlahPenghuni: number;
 };
 
-// Kos milik pemilik yang sedang login (RLS memastikan hanya miliknya). Belum ada → null.
 export async function getKosSaya(): Promise<KosSaya | null> {
   const supabase = await createClient();
 
