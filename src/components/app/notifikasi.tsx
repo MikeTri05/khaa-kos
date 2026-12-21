@@ -5,7 +5,6 @@ import { ACARA_NOTIFIKASI, ambilTitipan } from "@/lib/notifikasi";
 
 type Pesan = { teks: string; id: number };
 
-// Pesan singkat di bawah layar setelah data tersimpan, hilang sendiri setelah 3,5 detik
 export default function Notifikasi() {
   const [pesan, setPesan] = useState<Pesan | null>(null);
 
@@ -14,7 +13,6 @@ export default function Notifikasi() {
     const dengar = (e: Event) => tampil((e as CustomEvent<string>).detail);
     window.addEventListener(ACARA_NOTIFIKASI, dengar);
 
-    // Pesan titipan dari halaman sebelumnya
     const titipan = ambilTitipan();
     const jeda = titipan ? setTimeout(() => tampil(titipan), 150) : undefined;
 
