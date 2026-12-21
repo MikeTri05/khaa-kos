@@ -73,7 +73,6 @@ export default function FormPenghuni({ kamar, tanggalDefault, tempoDefault, pert
     }
 
     setStatus("sukses");
-    // Beranda otomatis membuat tagihan bulan ini untuk penghuni baru
     titipPesan("Penghuni ditambahkan");
     window.location.assign("/beranda");
   }
