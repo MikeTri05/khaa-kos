@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 
-// Kembali ke halaman sebelumnya; kalau tidak ada riwayat, ke halaman cadangan
 export default function TombolKembali({ cadangan }: { cadangan: string }) {
   const router = useRouter();
 
