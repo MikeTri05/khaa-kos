@@ -32,7 +32,6 @@ const MENU: { href: string; label: string; ikon: ReactNode }[] = [
   },
 ];
 
-// Hanya tampil di layar lebar (laptop/PC). Di HP diganti menu bawah.
 export default function SidebarWeb() {
   return (
     <Suspense fallback={<TampilanSidebar path="" />}>
@@ -41,7 +40,6 @@ export default function SidebarWeb() {
   );
 }
 
-// Membaca alamat halaman di dalam Suspense, supaya tidak menahan build
 function SidebarAktif() {
   return <TampilanSidebar path={usePathname()} />;
 }
