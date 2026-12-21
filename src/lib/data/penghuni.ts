@@ -4,7 +4,6 @@ import { statusBayar, type StatusBayar } from "@/lib/status";
 
 export type KamarKosong = { id: string; nomor: string; harga: number };
 
-// Kamar milik kos ini yang belum punya penghuni aktif
 export async function getKamarKosong(kosId: string): Promise<KamarKosong[]> {
   const supabase = await createClient();
 
@@ -17,7 +16,6 @@ export async function getKamarKosong(kosId: string): Promise<KamarKosong[]> {
   return ((kamar.data ?? []) as KamarKosong[]).filter((k) => !terisi.has(k.id));
 }
 
-// ---------- Daftar penghuni aktif ----------
 export type PenghuniRingkas = { id: string; nama: string; kamar: string; status: StatusBayar };
 
 type MentahRingkas = { id: string; nama: string; kamar: { nomor: string } | null };
@@ -45,7 +43,6 @@ export async function getDaftarPenghuni(): Promise<PenghuniRingkas[]> {
   }));
 }
 
-// ---------- Detail satu penghuni ----------
 export type TagihanPenghuni = {
   id: string;
   periode: string;
