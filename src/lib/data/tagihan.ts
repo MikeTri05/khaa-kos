@@ -23,7 +23,6 @@ type Mentah = {
   penghuni: { nama: string; no_wa: string | null; kamar: { nomor: string } | null } | null;
 };
 
-// Semua tagihan pada satu periode (YYYY-MM-01). Tagihan bulan ini disiapkan dulu.
 export async function getTagihanPeriode(periode?: string) {
   const supabase = await createClient();
   const hariIni = hariIniWib();
@@ -55,7 +54,6 @@ export async function getTagihanPeriode(periode?: string) {
   return { hariIni, bulanIni, periode: p, baris };
 }
 
-// Dipakai Beranda
 export async function getTagihanBulanIni() {
   return getTagihanPeriode();
 }
