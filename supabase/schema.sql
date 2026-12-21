@@ -1,8 +1,3 @@
--- =========================================
--- Khaa Kos · skema awal (Tahap 2)
--- =========================================
-
--- 1. KOS
 create table public.kos (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -15,7 +10,6 @@ create table public.kos (
 comment on column public.kos.tgl_jatuh_tempo is
   'Bawaan untuk penghuni baru. Kosong = ikuti tanggal masuk penghuni.';
 
--- 2. KAMAR (status terisi/kosong dihitung dari penghuni aktif)
 create table public.kamar (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -28,7 +22,6 @@ create table public.kamar (
   foreign key (kos_id, owner_id) references public.kos (id, owner_id) on delete cascade
 );
 
--- 3. PENGHUNI (tanggal_keluar kosong = masih tinggal)
 create table public.penghuni (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -43,11 +36,9 @@ create table public.penghuni (
   foreign key (kamar_id, owner_id) references public.kamar (id, owner_id)
 );
 
--- Satu kamar hanya boleh punya satu penghuni aktif
 create unique index penghuni_satu_aktif_per_kamar
   on public.penghuni (kamar_id) where tanggal_keluar is null;
 
--- 4. TAGIHAN (satu baris per penghuni per bulan)
 create table public.tagihan (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -63,14 +54,12 @@ create table public.tagihan (
   check ((dibayar_pada is null) = (metode is null))
 );
 
--- 5. INDEX
 create index kos_owner_idx on public.kos (owner_id);
 create index kamar_owner_idx on public.kamar (owner_id);
 create index penghuni_owner_idx on public.penghuni (owner_id);
 create index penghuni_kamar_idx on public.penghuni (kamar_id);
 create index tagihan_owner_periode_idx on public.tagihan (owner_id, periode);
 
--- 6. HAK AKSES: hanya pemilik yang login, anon tidak sama sekali
 revoke all on table public.kos, public.kamar, public.penghuni, public.tagihan from anon;
 grant select, insert, update, delete
   on table public.kos, public.kamar, public.penghuni, public.tagihan to authenticated;
@@ -100,7 +89,6 @@ create policy "pemilik kelola tagihan" on public.tagihan
   using (owner_id = (select auth.uid()))
   with check (owner_id = (select auth.uid()));
 
--- 7. BUAT TAGIHAN BULANAN (aman dipanggil berkali-kali)
 create or replace function public.siapkan_tagihan(p_periode date)
 returns integer
 language plpgsql
@@ -141,9 +129,6 @@ $$;
 revoke execute on function public.siapkan_tagihan(date) from public, anon;
 grant execute on function public.siapkan_tagihan(date) to authenticated;
 
--- =========================================
--- Tahap 4: daftarkan kos + buat kamar otomatis
--- =========================================
 create or replace function public.daftarkan_kos(
   p_nama text,
   p_alamat text,
@@ -183,9 +168,6 @@ $$;
 revoke execute on function public.daftarkan_kos(text, text, int, int, smallint) from public, anon;
 grant execute on function public.daftarkan_kos(text, text, int, int, smallint) to authenticated;
 
--- =========================================
--- A3: batas kamar per paket (gratis = 5)
--- =========================================
 create table public.langganan (
   owner_id uuid primary key references auth.users (id) on delete cascade,
   batas_kamar integer not null default 5 check (batas_kamar between 1 and 1000),
@@ -203,7 +185,6 @@ create policy "pemilik lihat langganan" on public.langganan
   for select to authenticated
   using (owner_id = (select auth.uid()));
 
--- Tolak kamar baru kalau jumlahnya sudah mencapai batas paket
 create or replace function public.cek_batas_kamar()
 returns trigger
 language plpgsql
@@ -214,7 +195,6 @@ declare
   v_batas integer;
   v_jumlah integer;
 begin
-  -- Cegah dua penambahan bersamaan menembus batas
   perform pg_advisory_xact_lock(hashtextextended(new.owner_id::text, 0));
 
   select coalesce(
@@ -236,21 +216,15 @@ create trigger kamar_cek_batas
   before insert on public.kamar
   for each row execute function public.cek_batas_kamar();
 
--- Ini SQL yang sama yang nanti kamu pakai untuk meng-upgrade pemilik kos yang sudah membayar. Cukup ganti email dan angkanya.
 insert into public.langganan (owner_id, batas_kamar)
 select id, 6 from auth.users where email = 'EMAIL_USER@gmail.com'
 on conflict (owner_id) do update
   set batas_kamar = excluded.batas_kamar, diperbarui_pada = now();
 
--- =========================================
--- Khaa Kos · data contoh untuk akun demo
--- Jalankan di SQL Editor. Aman diulang: data lama akun demo dihapus dulu.
--- Ganti email di baris v_email dengan email akun demo.
--- =========================================
 do $$
 declare
   v_email text := 'EMAIL_DEMO@gmail.com';
-  v_wa text := '6285174311704'; -- semua penghuni contoh memakai nomor admin, supaya tombol Ingatkan aman dicoba
+  v_wa text := '6285174311704'; 
   v_owner uuid;
   v_kos uuid;
   v_kamar uuid;
@@ -267,13 +241,11 @@ begin
     raise exception 'Akun % belum terdaftar. Daftar dulu lewat aplikasi.', v_email;
   end if;
 
-  -- Hapus data lama, HANYA milik akun demo ini
   delete from public.tagihan where owner_id = v_owner;
   delete from public.penghuni where owner_id = v_owner;
   delete from public.kamar where owner_id = v_owner;
   delete from public.kos where owner_id = v_owner;
 
-  -- Akun demo boleh 12 kamar
   insert into public.langganan (owner_id, batas_kamar)
   values (v_owner, 12)
   on conflict (owner_id) do update set batas_kamar = 12, diperbarui_pada = now();
@@ -308,7 +280,6 @@ begin
     values (v_owner, v_kamar, r.nama, v_wa, (v_bulan_ini - make_interval(months => r.lama_bulan))::date + 2, r.tempo)
     returning id into v_penghuni;
 
-    -- Tagihan 3 bulan terakhir: dua bulan lalu lunas semua, bulan ini sesuai kolom bulan_ini
     for b in 0..2 loop
       v_periode := (v_bulan_ini - make_interval(months => b))::date;
       v_tempo := make_date(
