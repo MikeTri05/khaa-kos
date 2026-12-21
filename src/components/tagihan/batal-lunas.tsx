@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-// Untuk membetulkan tagihan yang salah ditandai lunas
 export default function BatalLunas({ id }: { id: string }) {
   const router = useRouter();
   const [yakin, setYakin] = useState(false);
