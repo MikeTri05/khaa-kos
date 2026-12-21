@@ -21,7 +21,6 @@ const skema = z.object({
   setuju: z.literal(true, { error: "Centang persetujuan Syarat & Ketentuan dulu." }),
 });
 
-// 0812... / +62812... → 62812...
 function rapikanWa(no: string) {
   const angka = no.replace(/\D/g, "");
   return angka.startsWith("0") ? `62${angka.slice(1)}` : angka;
