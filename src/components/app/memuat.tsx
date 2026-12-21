@@ -1,4 +1,3 @@
-// Kerangka abu-abu yang tampil selama data dimuat
 export default function Memuat({ jenis = "daftar" }: { jenis?: "daftar" | "form" }) {
   return (
     <div role="status" className="grid gap-4">
