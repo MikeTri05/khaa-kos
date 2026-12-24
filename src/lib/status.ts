@@ -2,7 +2,6 @@ export type StatusBayar = "lunas" | "belum" | "telat" | "terisi";
 
 type TagihanStatus = { jatuh_tempo: string; dibayar_pada: string | null };
 
-// Status bayar bulan ini dari satu tagihan (tidak ada tagihan = belum terbit)
 export function statusBayar(t: TagihanStatus | undefined, hariIni: string): StatusBayar {
   if (!t) return "terisi";
   if (t.dibayar_pada) return "lunas";
