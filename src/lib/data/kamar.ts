@@ -16,7 +16,6 @@ type Kamar = { id: string; nomor: string; harga: number };
 type Penghuni = { id: string; nama: string; kamar_id: string };
 type Tagihan = { penghuni_id: string; jatuh_tempo: string; dibayar_pada: string | null };
 
-// Semua kamar beserta penghuni aktif dan status bayar bulan ini
 export async function getKamarLengkap(kosId: string): Promise<KamarLengkap[]> {
   const supabase = await createClient();
   const hariIni = hariIniWib();
