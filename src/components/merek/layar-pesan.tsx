@@ -2,14 +2,13 @@ import type { ReactNode } from "react";
 import Logo from "@/components/merek/logo";
 
 type Props = {
-  sorot: string; // tulisan di jendela yang disorot, misalnya "404"
+  sorot: string;
   warnaSorot: string;
   judul: string;
   isi: string;
-  children: ReactNode; // tombol-tombol
+  children: ReactNode;
 };
 
-// Layar penuh untuk halaman tidak ditemukan dan halaman gagal dimuat
 export default function LayarPesan({ sorot, warnaSorot, judul, isi, children }: Props) {
   return (
     <main className="flex min-h-dvh flex-col bg-tinta px-5 py-6 text-white lg:px-10">
