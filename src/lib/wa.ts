@@ -1,6 +1,5 @@
 import { namaBulan, rupiah, tanggalPendek } from "@/lib/format";
 
-// "6281234567890" → "0812-3456-7890" untuk ditampilkan
 export function waTampil(no: string | null) {
   if (!no) return "-";
   const lokal = no.startsWith("62") ? `0${no.slice(2)}` : no;
@@ -16,7 +15,6 @@ export function linkPengingat(d: DataPesan) {
 }
 
 
-// Link chat ke admin Khaa Works dengan pesan yang sudah terisi
 export function linkAdmin(pesan: string) {
   return `https://wa.me/${process.env.NEXT_PUBLIC_WA_ADMIN ?? ""}?text=${encodeURIComponent(pesan)}`;
 }
