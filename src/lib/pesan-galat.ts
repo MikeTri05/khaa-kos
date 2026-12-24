@@ -1,4 +1,3 @@
-// Ubah pesan error Supabase (bahasa Inggris) menjadi kalimat yang mudah dipahami.
 export function pesanGalat(pesan: string): string {
   const p = pesan.toLowerCase();
   if (p.includes("invalid login credentials")) return "Email atau password salah.";
@@ -6,7 +5,6 @@ export function pesanGalat(pesan: string): string {
   if (p.includes("email not confirmed")) return "Email belum dikonfirmasi. Cek kotak masuk email kamu.";
   if (p.includes("rate limit") || p.includes("too many")) return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
 
-  // Pesan dari database kita sendiri
   if (p.includes("paket kamu maksimal")) return pesan;
   if (p.includes("sudah punya kos")) return "Kamu sudah punya kos terdaftar.";
   if (p.includes("jumlah kamar")) return "Jumlah kamar harus 1 sampai 100.";
